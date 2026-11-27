@@ -146,12 +146,18 @@ export interface Project {
   image: StaticImageData;
 }
 
+/** A smaller project: one line in a group's `more` list, with no card. */
+export type MoreProject = Pick<Project, 'title' | 'summary' | 'github' | 'live'>;
+
 export interface ProjectGroup {
   /** Heading above the cards; leave it out for one list with no headings */
   title?: string;
   /** One line beside the heading; shown only when there is a title */
   blurb?: string;
+  /** The full cards */
   projects: Project[];
+  /** Smaller projects, a line each, in a list that stays closed until opened */
+  more?: MoreProject[];
 }
 
 /** The project cards, in groups. Groups and projects appear in the order listed. */

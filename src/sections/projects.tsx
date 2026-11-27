@@ -29,6 +29,22 @@ const pressable = (color: string) =>
     color,
   );
 
+// The Code and live links, on a card and in the "more" list.
+const ProjectLinks = ({ github, live }: { github: string; live?: string }) => (
+  <>
+    <a href={github} target="_blank" rel="noopener noreferrer" className={pressable('bg-white')}>
+      <FaGithub size={16} />
+      Code
+    </a>
+    {live && (
+      <a href={live} target="_blank" rel="noopener noreferrer" className={pressable('bg-main')}>
+        <ArrowSquareOut size={16} weight="bold" />
+        {LIVE_LABELS[new URL(live).hostname] ?? 'Live Demo'}
+      </a>
+    )}
+  </>
+);
+
 const ProjectsShowcase = () => {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
 
@@ -69,6 +85,7 @@ const ProjectsShowcase = () => {
         {projectGroups.map((group, g) => {
           // Under a group's h3 the cards are h4. With no title they sit under the h2.
           const CardTitle = group.title ? 'h4' : 'h3';
+          const more = group.more ?? [];
           return (
             <section
               key={g}
@@ -149,26 +166,7 @@ const ProjectsShowcase = () => {
                         </div>
 
                         <div className="col-span-2 mt-4 sm:col-span-1 sm:col-start-2 sm:mt-3 md:mt-0 flex flex-wrap items-center gap-2.5 md:p-4 xl:p-5">
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={pressable('bg-white')}
-                          >
-                            <FaGithub size={16} />
-                            Code
-                          </a>
-                          {project.live && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={pressable('bg-main')}
-                            >
-                              <ArrowSquareOut size={16} weight="bold" />
-                              {LIVE_LABELS[new URL(project.live).hostname] ?? 'Live Demo'}
-                            </a>
-                          )}
+                          <ProjectLinks github={project.github} live={project.live} />
                         </div>
                       </div>
 
@@ -243,6 +241,51 @@ const ProjectsShowcase = () => {
                   );
                 })}
               </div>
+
+              {/* Smaller projects, a line each. A native <details>, closed to start
+                  with, so a long list never stretches the page. */}
+              {more.length > 0 && (
+                <details
+                  className="group mt-5 sm:mt-6 overflow-hidden rounded-lg bg-bg dark:bg-darkBg
+                    border-[3px] border-black dark:border-darkBorder
+                    shadow-[6px_6px_0px_0px_#000000] dark:shadow-[6px_6px_0px_0px_#555555]"
+                >
+                  <summary
+                    className={cn(
+                      'flex cursor-pointer list-none items-center justify-between px-4 xl:px-5 py-2.5 text-sm font-bold [&::-webkit-details-marker]:hidden',
+                      'transition-colors hover:bg-yellow-300 hover:text-black focus-visible:outline-hidden focus-visible:bg-yellow-300 focus-visible:text-black',
+                      'group-open:bg-yellow-300 group-open:text-black',
+                    )}
+                  >
+                    <span>
+                      {more.length} more {more.length === 1 ? 'project' : 'projects'}
+                    </span>
+                    <CaretDown
+                      size={16}
+                      weight="bold"
+                      className="transition-transform duration-300 group-open:rotate-180"
+                    />
+                  </summary>
+                  <ul className="divide-y-2 divide-dashed divide-black/40 dark:divide-white/30 border-t-[3px] border-black dark:border-darkBorder">
+                    {more.map((p) => (
+                      <li
+                        key={p.title}
+                        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4 xl:px-5"
+                      >
+                        <div className="min-w-0 flex-1 basis-60">
+                          <span className="block font-black leading-tight text-black dark:text-darkText">
+                            {p.title}
+                          </span>
+                          <span className="mt-1 block text-sm xl:text-base">{p.summary}</span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <ProjectLinks github={p.github} live={p.live} />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </section>
           );
         })}

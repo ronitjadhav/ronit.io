@@ -113,6 +113,15 @@ export const projectGroups = [
         image: myProjectImage, // imported at the top of site-config.ts
       },
     ],
+    more: [
+      // optional: smaller projects, a line each, in a list that starts closed
+      {
+        title: 'Small Tool',
+        summary: 'One line on what it does',
+        github: 'https://github.com/you/small-tool',
+        live: 'https://small-tool.example.com', // optional
+      },
+    ],
   },
 ];
 ```
@@ -133,6 +142,8 @@ Each card shows the image, the title, the `summary` and the links; "Details" ope
 Keep the summary to about 55 characters. Cards in a row line up when it fits on two lines and the title on one.
 
 The image is shown whole, as a 16:9 sticker on a coloured band, so keep the logo or picture centred with some margin (the existing thumbnails are 1280×720, the logo on white). The band colours take turns in array order, starting over in each group.
+
+**More projects:** `projects` are the full cards. `more` is for the smaller ones: a line each, in a list that stays closed until a visitor opens it ("3 more projects"), so a long list does not stretch the page. A line needs a `title`, a `summary` and a `github` link, plus a `live` link if there is one. It takes no image. To give a project a card, move it to `projects` and add its `description`, `tech` and `image`.
 
 ### Journey Timeline (`timelineData`)
 
