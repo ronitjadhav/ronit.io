@@ -135,7 +135,7 @@ export const projectGroups = [
    ```
 3. Add the project entry to the `projects` array of the group it belongs to, referencing the import
 
-**Groups:** add, rename, reorder or remove a group by editing `projectGroups`. Groups and projects appear on the site in the order listed, so put the one you want featured first. For one plain list with no headings, keep a single group and leave out its `title` and `blurb`.
+**Groups:** add, rename, reorder or remove a group by editing `projectGroups`. Groups and projects appear on the site in the order listed, so put the one you want featured first. For one plain list with no headings, keep a single group and leave out its `title` and `blurb`. The heading colours take turns in group order; to change them, edit `GROUP_COLORS` in `src/sections/projects.tsx`.
 
 Each card shows the image, the title, the `summary` and the links; "Details" opens the full description, the `tech` list and the `post` link.
 

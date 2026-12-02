@@ -17,6 +17,9 @@ const LIVE_LABELS: Record<string, string> = {
 // neighbours share one in one, two or three columns.
 const COVERS = ['bg-main', 'bg-yellow-300', 'bg-pink-300', 'bg-[#a5b4fc]'];
 
+// Group heading colours, in turn, so neighbouring groups differ.
+const GROUP_COLORS = ['bg-[#a5b4fc]', 'bg-pink-300'];
+
 const focusRing =
   'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2';
 
@@ -96,7 +99,10 @@ const ProjectsShowcase = () => {
                 <div className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
                   <h3
                     id={`project-group-${g}`}
-                    className="w-fit rounded-base border-2 border-black dark:border-darkBorder bg-yellow-300 px-3 py-1 text-xl sm:text-2xl font-black text-black shadow-[3px_3px_0px_0px_#000] dark:shadow-[3px_3px_0px_0px_#555555]"
+                    className={cn(
+                      'w-fit rounded-base border-2 border-black dark:border-darkBorder px-3 py-1 text-xl sm:text-2xl font-black text-black shadow-[3px_3px_0px_0px_#000] dark:shadow-[3px_3px_0px_0px_#555555]',
+                      GROUP_COLORS[g % GROUP_COLORS.length],
+                    )}
                   >
                     {group.title}
                   </h3>
