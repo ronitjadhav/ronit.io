@@ -231,7 +231,7 @@ export const projectGroups: ProjectGroup[] = [
   },
   {
     title: 'Side projects',
-    blurb: 'Built for fun, to learn, and to scratch my own itch.',
+    blurb: 'Built for fun, to learn, and to solve my own problems.',
     projects: [
       {
         title: 'Berth',
