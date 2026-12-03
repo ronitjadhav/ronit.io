@@ -92,19 +92,36 @@ Skills appear in three places:
 
 The `icon` field maps to [react-icons/si](https://react-icons.github.io/react-icons/icons/si/) icon names. Supported icons are listed in the config file comments. To add new icons, you'll also need to import them in the relevant component files.
 
-### Projects (`projects`)
+### Projects (`projectGroups`)
+
+Projects are listed in groups. A group is a heading, an optional one-line blurb and its projects:
 
 ```ts
-export const projects = [
+export const projectGroups = [
   {
-    title: 'Project Name',
-    summary: 'One line on what it does', // shown on the card
-    description: 'The full story...', // shown under "Details"
-    tech: ['React', 'TypeScript'],
-    github: 'https://github.com/you/project',
-    live: 'https://project.example.com', // optional: demo, store or package page
-    post: 'https://dev.to/you/post', // optional
-    image: myProjectImage, // imported at the top of site-config.ts
+    title: 'Featured projects', // heading above the cards
+    blurb: 'One line about the group', // optional, shown beside the heading
+    projects: [
+      {
+        title: 'Project Name',
+        summary: 'One line on what it does', // shown on the card
+        description: 'The full story...', // shown under "Details"
+        tech: ['React', 'TypeScript'],
+        github: 'https://github.com/you/project',
+        live: 'https://project.example.com', // optional: demo, store or package page
+        post: 'https://dev.to/you/post', // optional
+        image: myProjectImage, // imported at the top of site-config.ts
+      },
+    ],
+    more: [
+      // optional: smaller projects, a line each, in a list that starts closed
+      {
+        title: 'Small Tool',
+        summary: 'One line on what it does',
+        github: 'https://github.com/you/small-tool',
+        live: 'https://small-tool.example.com', // optional
+      },
+    ],
   },
 ];
 ```
@@ -116,13 +133,17 @@ export const projects = [
    ```ts
    import myProjectImage from '../media/my-project.png';
    ```
-3. Add the project entry to the `projects` array, referencing the import
+3. Add the project entry to the `projects` array of the group it belongs to, referencing the import
 
-Projects appear on the site in array order, so put the one you want featured first. Each card shows the image, the title, the `summary` and the links; "Details" opens the full description, the `tech` list and the `post` link.
+**Groups:** add, rename, reorder or remove a group by editing `projectGroups`. Groups and projects appear on the site in the order listed, so put the one you want featured first. For one plain list with no headings, keep a single group and leave out its `title` and `blurb`. The heading colours take turns in group order; to change them, edit `GROUP_COLORS` in `src/sections/projects.tsx`.
 
-Keep the summary to about 55 characters. Cards in a row line up when it fits on two lines and the title on one.
+Each card shows the image, the title, the `summary` and the links; "Details" opens the full description, the `tech` list and the `post` link.
 
-The image is shown whole, as a 16:9 sticker on a coloured band, so keep the logo or picture centred with some margin (the existing thumbnails are 1280×720, the logo on white). The band colours take turns in array order.
+Keep the summary to about 55 characters. Cards in a row line up when it fits on two lines and the title on one. Write the summary and the group blurb as captions, with no final full stop.
+
+The image is shown whole, as a 16:9 sticker on a coloured band, so keep the logo or picture centred with some margin (the existing thumbnails are 1280×720, the logo on white). The band colours take turns in array order, starting over in each group.
+
+**More projects:** `projects` are the full cards. `more` is for the smaller ones: a line each, in a list that stays closed until a visitor opens it ("3 more projects"), so a long list does not stretch the page. A line needs a `title`, a `summary` and a `github` link, plus a `live` link if there is one. It takes no image. To give a project a card, move it to `projects` and add its `description`, `tech` and `image`.
 
 ### Journey Timeline (`timelineData`)
 
