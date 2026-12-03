@@ -164,11 +164,11 @@ export interface ProjectGroup {
 export const projectGroups: ProjectGroup[] = [
   {
     title: 'Featured projects',
-    blurb: "Tools and apps I've built or contributed to.",
+    blurb: "Tools and apps I've built or contributed to",
     projects: [
       {
         title: 'GeoServer Manager',
-        summary: 'Administer a GeoServer from inside QGIS.',
+        summary: 'Administer a GeoServer from inside QGIS',
         description:
           'A QGIS plugin to administer a GeoServer through its REST API: workspaces, stores, layers, styles, tile cache and settings. Publish layers from QGIS, or bring what the server has back as WMS, WFS or WMTS.',
         tech: ['Python', 'QGIS', 'PyQt', 'GeoServer', 'REST API'],
@@ -178,7 +178,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: 'QGIS Hub Plugin',
-        summary: 'Browse and add QGIS Hub resources without leaving QGIS.',
+        summary: 'Browse and add QGIS Hub resources without leaving QGIS',
         description:
           'Developed at Camptocamp with help from Ismail Sunni, this plugin allows QGIS users to easily browse and add resources from the QGIS Hub directly into their projects. It supports grid and list views, search, and filtering by resource type.',
         tech: ['Python', 'Qt', 'QGIS'],
@@ -189,7 +189,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: 'GeoServer MCP',
-        summary: 'Run a GeoServer in plain language through LLM agents.',
+        summary: 'Run a GeoServer in plain language through LLM agents',
         description:
           'A MCP server that enables LLM agents to manage and administer GeoServer instances using natural language.',
         tech: ['Python', 'GeoServer', 'MCP', 'FastMCP', 'REST API', 'Docker'],
@@ -199,7 +199,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: 'ThinkHazard',
-        summary: 'Natural hazard risk for any place, for the World Bank.',
+        summary: 'Natural hazard risk for any place, for the World Bank',
         description:
           'An open-source web tool developed for the World Bank and GFDRR. It enables project planners to assess natural hazard risks (like floods, earthquakes, and landslides) for any location and receive mitigation recommendations.',
         tech: ['Python', 'Pyramid', 'GeoPandas', 'Docker', 'Kubernetes'],
@@ -209,7 +209,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: 'Geonetwork-UI',
-        summary: 'Datahub, editor and map viewer for GeoNetwork catalogs.',
+        summary: 'Datahub, editor and map viewer for GeoNetwork catalogs',
         description:
           'A modern frontend suite for GeoNetwork catalogs. I contributed to the development and enhancement of the Datahub, Metadata Editor, and Map Viewer components.',
         tech: ['Angular', 'TypeScript', 'Tailwind CSS', 'Jest', 'Cypress'],
@@ -219,7 +219,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: 'OpenLayers Benchmark',
-        summary: 'Measures WebGL against Canvas rendering in OpenLayers.',
+        summary: 'Measures WebGL against Canvas rendering in OpenLayers',
         description:
           'Developed at Camptocamp as part of my internship, this project helps to benchmark the performance of WebGL and Canvas rendering in OpenLayers. It includes a variety of tests and visualizations to compare the rendering speed of different layers.',
         tech: ['OpenLayers', 'TypeScript'],
@@ -231,11 +231,11 @@ export const projectGroups: ProjectGroup[] = [
   },
   {
     title: 'Side projects',
-    blurb: 'Built for fun, to learn, and to solve my own problems.',
+    blurb: 'Built for fun, to learn, and to solve my own problems',
     projects: [
       {
         title: 'Berth',
-        summary: 'Docker containers, one click away in the GNOME top bar.',
+        summary: 'Docker containers, one click away in the GNOME top bar',
         description:
           'A GNOME Shell extension that puts Docker containers in the top bar, grouped by Compose project. Start, stop, read logs or open a shell without typing a docker command, and see which containers use an image before removing it.',
         tech: ['JavaScript', 'GNOME Shell', 'Docker'],
@@ -244,7 +244,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: 'Odoolings',
-        summary: 'Learn Odoo 19 by building a real app, checked as you go.',
+        summary: 'Learn Odoo 19 by building a real app, checked as you go',
         description:
           'A free, open-source Odoo 19 development tutorial that teaches by building one real app, with a rustlings-style CLI that checks your work.',
         tech: ['Python', 'Odoo', 'Next.js', 'Docker', 'PostgreSQL'],
@@ -254,7 +254,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         title: 'Digipin',
-        summary: "Find India's DIGIPIN digital address for any location.",
+        summary: "Find India's DIGIPIN digital address for any location",
         description:
           'Search for the DIGIPIN for your location. This app demonstrates how to use the Digital Postal Index Number (DIGIPIN) by the Department of Posts in India, aiming to simplify geo-coded addressing for public and private services.',
         tech: ['OpenLayers', 'Next.js', 'TypeScript', 'Tailwind CSS'],

@@ -139,7 +139,7 @@ export const projectGroups = [
 
 Each card shows the image, the title, the `summary` and the links; "Details" opens the full description, the `tech` list and the `post` link.
 
-Keep the summary to about 55 characters. Cards in a row line up when it fits on two lines and the title on one.
+Keep the summary to about 55 characters. Cards in a row line up when it fits on two lines and the title on one. Write the summary and the group blurb as captions, with no final full stop.
 
 The image is shown whole, as a 16:9 sticker on a coloured band, so keep the logo or picture centred with some margin (the existing thumbnails are 1280×720, the logo on white). The band colours take turns in array order, starting over in each group.
 
