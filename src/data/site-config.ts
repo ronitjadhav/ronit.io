@@ -163,8 +163,8 @@ export interface ProjectGroup {
 /** The project cards, in groups. Groups and projects appear in the order listed. */
 export const projectGroups: ProjectGroup[] = [
   {
-    title: 'Work and open source',
-    blurb: 'Work at Camptocamp, plus open-source tools I maintain.',
+    title: 'Featured projects',
+    blurb: "Tools and apps I've built or contributed to.",
     projects: [
       {
         title: 'GeoServer Manager',

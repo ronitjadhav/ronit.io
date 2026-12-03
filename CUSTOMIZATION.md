@@ -99,7 +99,7 @@ Projects are listed in groups. A group is a heading, an optional one-line blurb 
 ```ts
 export const projectGroups = [
   {
-    title: 'Work and open source', // heading above the cards
+    title: 'Featured projects', // heading above the cards
     blurb: 'One line about the group', // optional, shown beside the heading
     projects: [
       {
