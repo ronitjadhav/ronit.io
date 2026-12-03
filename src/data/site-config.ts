@@ -12,6 +12,7 @@
 import type { StaticImageData } from 'next/image';
 
 import berthImage from '../media/berth.webp';
+import checkmatesImage from '../media/checkmates.webp';
 import digipinImage from '../media/digipin.webp';
 import geonetworkUiImage from '../media/geonetwork-ui.webp';
 import geoserverCloudMcpImage from '../media/geoservercloud-mcp.webp';
@@ -233,6 +234,16 @@ export const projectGroups: ProjectGroup[] = [
     title: 'Side projects',
     blurb: 'Built for fun, to learn, and to solve my own problems',
     projects: [
+      {
+        title: 'Checkmates',
+        summary: 'Pass-and-play chess for one phone or tablet',
+        description:
+          'A chess app for two people and one phone or tablet. There is no server and no account, and once installed it works offline. In face-to-face mode the pieces are drawn to look the same from both sides, so the board never turns and each player gets a panel facing them. Finished games go into scores kept on the device, with head-to-head records you can export and import.',
+        tech: ['Vue', 'TypeScript', 'Vite', 'Tailwind CSS', 'PWA', 'chess.js'],
+        github: 'https://github.com/ronitjadhav/checkmates',
+        live: 'https://checkmates.ronit.io',
+        image: checkmatesImage,
+      },
       {
         title: 'Berth',
         summary: 'Docker containers, one click away in the GNOME top bar',
