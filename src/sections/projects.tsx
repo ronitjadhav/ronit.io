@@ -49,12 +49,13 @@ const ProjectLinks = ({ github, live }: { github: string; live?: string }) => (
 );
 
 const ProjectsShowcase = () => {
+  // Keyed by details id, so equal titles in two groups stay independent.
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
 
-  const toggle = (title: string) =>
+  const toggle = (id: string) =>
     setOpen((prev) => {
       const next = new Set(prev);
-      if (!next.delete(title)) next.add(title);
+      if (!next.delete(id)) next.add(id);
       return next;
     });
 
@@ -115,8 +116,8 @@ const ProjectsShowcase = () => {
                   its own, its neighbours keep their height. */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-start">
                 {group.projects.map((project, i) => {
-                  const isOpen = open.has(project.title);
                   const detailsId = `project-details-${g}-${i}`;
+                  const isOpen = open.has(detailsId);
                   return (
                     <article
                       key={project.title}
@@ -180,7 +181,7 @@ const ProjectsShowcase = () => {
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={detailsId}
-                        onClick={() => toggle(project.title)}
+                        onClick={() => toggle(detailsId)}
                         className={cn(
                           'flex w-full items-center justify-between px-4 xl:px-5 py-2.5 text-sm font-bold',
                           'border-t-[3px] border-black dark:border-darkBorder transition-colors',
